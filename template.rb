@@ -7,6 +7,11 @@ end
 
 use_tailwind = yes?("Include Tailwind CSS? [y/N]")
 
+# Drop image_processing, which rails new adds for Active Storage variants.
+# Add it back (and libvips in the Dockerfile) only in an app that resizes images.
+gsub_file "Gemfile", /^# Use Active Storage variants.*\n/, ""
+gsub_file "Gemfile", /^#?\s*gem "image_processing".*\n/, ""
+
 # Add standard gems
 gem_group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
